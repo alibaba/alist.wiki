@@ -2,10 +2,10 @@
 
 # Core是什么？
 
-Core是表单的抽象概念，它包含了表单的所有数据（包含值(values)，状态(status)，错误(errors)等等），
+Core是表单的抽象概念，它包含了表单的所有数据（包含`值(values)`，`状态(status)`，`错误(errors)`等等），
 同时它提供了一系列的API去控制这些数据。
 
-因此表单就变成两部分，View 视图层 和 Core 数据层，View视图层对逻辑无感知，仅仅单纯显示 Core的数据。
+因此表单就变成两部分，`View 视图层` 和 `Core 数据层`，View视图层对逻辑无感知，仅仅单纯显示 Core的数据。
 因此通过对Core的操作就能完成视图的变更。
 
 # 获取Core
@@ -17,6 +17,7 @@ Core是表单的抽象概念，它包含了表单的所有数据（包含值(val
 
 ```jsx
 // 外部初始化
+import Form, { FormItem, FormCore } from 'noform'; // 引入
 class Demo extends React.Component {
     componentWillMount = () => {
         this.core = new FormCore();
@@ -33,6 +34,7 @@ class Demo extends React.Component {
 
 ```jsx
 // 内部自动生成
+import Form, { FormItem } from 'noform'; // 引入
 class Demo extends React.Component {
     mountCore = (core) => { this.core = core }
     render() {
@@ -54,7 +56,7 @@ class Demo extends React.Component {
     })
 ```
 
-> onChange函数中更多的是进行对核心的操作，如果需要控制组件的显示或隐藏，参见[联动章节](/docs?md=basic/relation)
+> onChange函数中更多的是进行逻辑的操作，如果需要控制组件的显示或隐藏，参见[联动章节](/docs?md=basic/relation)
 
 # 获取/修改值(values)
 
@@ -65,11 +67,11 @@ class Demo extends React.Component {
     this.core.setValue('username', 'bobby'); // 设置单字段的值
 ```
 
-> 每次执行setValue/setValues方法会触发onChange变更
+> 注意：每次执行setValue/setValues方法会触发onChange变更
 
 # 获取/修改状态(status)
 
-> 状态枚举包含: edit, preview, disabled 三种状态
+> 状态枚举包含: `edit`, `preview`, `disabled` 三种状态
 
 ```jsx
     this.core.getStatus(); // 获取整体表单的状态
@@ -84,8 +86,11 @@ class Demo extends React.Component {
 # 获取/修改属性信息(props)
 
 ```js
-    this.core.getProps('username'); // 获取单字段属性
-    this.core.setProps('username', {}); // 获取单字段状态
+    this.core.getProps('gender'); // 获取单字段属性
+    this.core.setProps('gender', { dataSource: [ // 常用于select的异步数据源更新
+        { label: '女性', value: 'female'},
+        { label '男性', value: 'male' }
+    ]);
 ```
 
 > FormItem属性保留字为： label, prefix, suffix, help, hint, top, required
