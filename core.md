@@ -1,6 +1,6 @@
 # Core控制
 
-# Core是什么？
+### Core是什么？
 
 Core是表单的抽象概念，它包含了表单的所有数据（包含`值(values)`，`状态(status)`，`错误(errors)`等等），
 同时它提供了一系列的API去控制这些数据。
@@ -8,7 +8,7 @@ Core是表单的抽象概念，它包含了表单的所有数据（包含`值(va
 因此表单就变成两部分，`View 视图层` 和 `Core 数据层`，View视图层对逻辑无感知，仅仅单纯显示 Core的数据。
 因此通过对Core的操作就能完成视图的变更。
 
-# 获取Core
+### 获取Core
 
 获取Core有两种方式，通过
 
@@ -45,7 +45,7 @@ class Demo extends React.Component {
 }
 ```
 
-# 监听变更
+### 监听变更
 
 ```jsx
     this.core.on('change', (value) => { // 
@@ -58,7 +58,7 @@ class Demo extends React.Component {
 
 > onChange函数中更多的是进行逻辑的操作，如果需要控制组件的显示或隐藏，参见[联动章节](/docs?md=basic/relation)
 
-# 获取/修改值(values)
+### 获取/修改值(values)
 
 ```jsx
     this.core.getValues(); // 获取整体表单的值
@@ -69,7 +69,7 @@ class Demo extends React.Component {
 
 > 注意：每次执行setValue/setValues方法会触发onChange变更
 
-# 获取/修改状态(status)
+### 获取/修改状态(status)
 
 > 状态枚举包含: `edit`, `preview`, `disabled` 三种状态
 
@@ -83,7 +83,7 @@ class Demo extends React.Component {
 
 > 执行setStatus是其中一种控制视图的方法，参见[状态控制章节](/docs?md=basic/status)了解更多。
 
-# 获取/修改属性信息(props)
+### 获取/修改属性信息(props)
 
 ```js
     this.core.getProps('gender'); // 获取单字段属性
@@ -98,7 +98,7 @@ class Demo extends React.Component {
 setProps最常用的场景是替换类似`<Select>`组件的dataSource，并且不会像setState引起全局的渲染。
 NoForm的治理思想是state和core不混用，表单页面仅仅使用core来控制，避免不必要的渲染。
 
-# 获取/修改错误信息(error)
+### 获取/修改错误信息(error)
 
 > 注： 错误信息的空值为null
 
