@@ -27,6 +27,8 @@ NoForm通过If和Item/FormItem组件，提供最基础、使用的联动能力�
 * globalStatus 表单的全局状态
 * core 表单核心
 
+返回值为 `bool布尔值`
+
 当values改变的时候，when就会去判断是否命中，如果命中就会重新渲染这部分。
 
 > If支持嵌套If，如上述代码块所示，并且不限制返回的内容。
