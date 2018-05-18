@@ -34,4 +34,13 @@ NoForm通过If和Item/FormItem组件，提供最基础、使用的联动能力�
 ### Item/FormItem组件
 
 Item/FormItem的唯一区别是后者具备UI ( suffix, prefix, label 等属性), 但是它们都共同接受`render`方法，用法如下：
+```jsx
+renderComboInfo = (values, core) => {
+    const { username, age, gender } = values;
+    return <div>{username} is a {age} year old {gender}</div> // 返回任意元素
+}
+...render方法
+<Item render={this.renderComboInfo} />
+```
 
+一旦全局的值改变，就会触发`render`方法，此时开发者可以动态根据全局的值进拼装等操作。
