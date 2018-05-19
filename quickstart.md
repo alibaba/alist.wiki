@@ -38,7 +38,3 @@ class App extends React.Component {
 core.setValue('username', 'john');
 core.setStatus('username', 'preview');
 ```
-
-<script>
-console.log('123');
-</script>
